@@ -8,7 +8,7 @@
 :root{--bg:#080808;--panel:#141414;--gold:#20d66b;--gold2:#45f58a;--muted:#aaa;--line:#245b3b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 header{position:sticky;top:0;z-index:5;background:#0b0b0bf2;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
-.logo{font-weight:900;font-size:26px;letter-spacing:1px;color:var(--gold2)}.topright{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}.points{color:var(--gold2);font-weight:800;font-size:15px}
+.logo{display:flex;align-items:center}.logo img{display:block;width:150px;height:54px;object-fit:contain}.topright{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}.points{color:var(--gold2);font-weight:800;font-size:15px}
 main{max-width:1100px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(120deg,#102719,#111 65%);border:1px solid var(--line);border-radius:16px;padding:24px 18px;margin:8px 0 18px}
 .hero h1{margin:0 0 6px;color:var(--gold2);font-size:25px}.hero p{margin:0;color:#d5e8da;font-size:14px}
 .search{width:100%;padding:13px 15px;background:#151515;border:1px solid #245b3b;border-radius:11px;color:white;font-size:15px;outline:none;margin:0 0 16px}
@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}.goldbtn{border:0;border-radius:10px;backgrou
 .folder-label .g-logo{position:relative;display:inline-flex;align-items:center;justify-content:center;border:2px solid #ffd76a;border-radius:50%;background:linear-gradient(135deg,#00e676,#00b0ff 38%,#9c27b0 68%,#ffb300);box-shadow:0 0 7px #20d66b,inset 0 0 4px #fff;color:#fff;font-size:22px;font-weight:900;font-style:italic;text-shadow:1px 2px 2px #111}.folder-label .g-logo:before{content:"♛";position:absolute;top:-12px;left:50%;transform:translateX(-50%);color:#ffd45b;font-size:13px}
 </style></head>
 <body>
-<header><div class="logo">GT88</div><div class="topright">আমার পয়েন্ট<br><span class="points" id="pointTotal">0</span></div></header>
+<header><div class="logo"><img src="GT88-logo.png" alt="GT88"></div><div class="topright">আমার পয়েন্ট<br><span class="points" id="pointTotal">0</span></div></header>
 <main>
 <section id="homePage">
 <div class="hero"><h1>GT88-এ স্বাগতম</h1><p>খেলুন, শিখুন এবং নিজের স্কোর বাড়ান।</p></div>
