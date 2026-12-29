@@ -32,22 +32,22 @@ button{font:inherit;cursor:pointer}.goldbtn{border:0;border-radius:10px;backgrou
 <input class="search" id="search" placeholder="গেম খুঁজুন..." aria-label="গেম খুঁজুন">
 <div class="sectionhead"><h2>গেমের বিভাগ</h2></div>
 <div class="chips" id="chips">
-<button class="chip active" data-cat="সব">সব</button><button class="chip" data-cat="পাজল">পাজল</button><button class="chip" data-cat="মেমোরি">মেমোরি</button><button class="chip" data-cat="দক্ষতা">দক্ষতা</button><button class="chip" data-cat="আর্কেড">আর্কেড</button>
+<button class="chip active" data-cat="গরম">গরম</button><button class="chip" data-cat="স্লট">স্লট</button><button class="chip" data-cat="লাইভ">লাইভ</button><button class="chip" data-cat="পোকার">পোকার</button><button class="chip" data-cat="ফিসিং">ফিসিং</button>
 </div>
 <div class="sectionhead"><h2>জনপ্রিয় গেম</h2></div>
 <div class="grid" id="games">
-<button class="game" data-name="রঙ মিলাও" data-cat="পাজল"><span class="emoji">🎨</span><strong>রঙ মিলাও</strong><small>পাজল</small></button>
-<button class="game" data-name="মেমোরি কার্ড" data-cat="মেমোরি"><span class="emoji">🧠</span><strong>মেমোরি কার্ড</strong><small>মেমোরি</small></button>
-<button class="game" data-name="দ্রুত ট্যাপ" data-cat="দক্ষতা"><span class="emoji">⚡</span><strong>দ্রুত ট্যাপ</strong><small>দক্ষতা</small></button>
-<button class="game" data-name="বল ধরো" data-cat="আর্কেড"><span class="emoji">🏀</span><strong>বল ধরো</strong><small>আর্কেড</small></button>
-<button class="game" data-name="শব্দ খোঁজ" data-cat="পাজল"><span class="emoji">🔎</span><strong>শব্দ খোঁজ</strong><small>পাজল</small></button>
-<button class="game" data-name="প্যাটার্ন" data-cat="মেমোরি"><span class="emoji">🔷</span><strong>প্যাটার্ন</strong><small>মেমোরি</small></button>
-<button class="game" data-name="রিঅ্যাকশন" data-cat="দক্ষতা"><span class="emoji">🚦</span><strong>রিঅ্যাকশন</strong><small>দক্ষতা</small></button>
-<button class="game" data-name="মেজ রান" data-cat="আর্কেড"><span class="emoji">🌀</span><strong>মেজ রান</strong><small>আর্কেড</small></button>
-<button class="game" data-name="নাম্বার ব্লক" data-cat="পাজল"><span class="emoji">🔢</span><strong>নাম্বার ব্লক</strong><small>পাজল</small></button>
+<button class="game" data-name="রঙ মিলাও" data-cat="স্লট"><span class="emoji">🎨</span><strong>রঙ মিলাও</strong><small>স্লট</small></button>
+<button class="game" data-name="মেমোরি কার্ড" data-cat="লাইভ"><span class="emoji">🧠</span><strong>মেমোরি কার্ড</strong><small>লাইভ</small></button>
+<button class="game" data-name="দ্রুত ট্যাপ" data-cat="পোকার"><span class="emoji">⚡</span><strong>দ্রুত ট্যাপ</strong><small>পোকার</small></button>
+<button class="game" data-name="বল ধরো" data-cat="ফিসিং"><span class="emoji">🏀</span><strong>বল ধরো</strong><small>ফিসিং</small></button>
+<button class="game" data-name="শব্দ খোঁজ" data-cat="স্লট"><span class="emoji">🔎</span><strong>শব্দ খোঁজ</strong><small>স্লট</small></button>
+<button class="game" data-name="প্যাটার্ন" data-cat="লাইভ"><span class="emoji">🔷</span><strong>প্যাটার্ন</strong><small>লাইভ</small></button>
+<button class="game" data-name="রিঅ্যাকশন" data-cat="পোকার"><span class="emoji">🚦</span><strong>রিঅ্যাকশন</strong><small>পোকার</small></button>
+<button class="game" data-name="মেজ রান" data-cat="ফিসিং"><span class="emoji">🌀</span><strong>মেজ রান</strong><small>ফিসিং</small></button>
+<button class="game" data-name="নাম্বার ব্লক" data-cat="স্লট"><span class="emoji">🔢</span><strong>নাম্বার ব্লক</strong><small>স্লট</small></button>
 </div><p class="muted hidden" id="noResults">কোনো গেম পাওয়া যায়নি।</p>
 </section>
-<section id="gamesPage" class="hidden"><div class="sectionhead"><h2>সব গেম</h2></div><p class="muted">পাজল, মেমোরি ও দক্ষতাভিত্তিক গেম বেছে নিন।</p><div class="grid" id="gamesCopy"></div></section>
+<section id="gamesPage" class="hidden"><div class="sectionhead"><h2>গরম গেম</h2></div><p class="muted">আপনার পছন্দের বিভাগ থেকে গেম বেছে নিন।</p><div class="grid" id="gamesCopy"></div></section>
 <section id="recordsPage" class="hidden"><div class="panel"><h3>স্কোরের রেকর্ড</h3><p class="muted">আপনার অর্জিত পয়েন্ট এখানে দেখা যাবে।</p><div id="recordList" class="muted">এখনো কোনো রেকর্ড নেই।</div></div></section>
 <section id="profilePage" class="hidden">
 <div class="panel"><h3>আমার প্রোফাইল</h3><p>আমার পয়েন্ট: <b class="points" id="profilePoints">0</b></p><p class="muted">এখানে কোনো আসল অর্থ বা আর্থিক লেনদেন নেই।</p></div>
@@ -71,12 +71,12 @@ button{font:inherit;cursor:pointer}.goldbtn{border:0;border-radius:10px;backgrou
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 function refresh(){let p=GT88.getPoints();$('#pointTotal').textContent=p;$('#profilePoints').textContent=p;let h=GT88.getHistory();$('#recordList').innerHTML=h.length?h.slice(0,12).map(x=>`<p>${x.label} — +${x.points} পয়েন্ট</p>`).join(''):'এখনো কোনো রেকর্ড নেই।'}
 function showModal(title,body,action){$('#modalRoot').classList.remove('hidden');$('#modalRoot').innerHTML=`<div class="modalback"><div class="modal"><button class="close" aria-label="বন্ধ করুন">×</button><h3>${title}</h3><p>${body}</p>${action?'<button class="goldbtn" id="earnBtn">পয়েন্ট নিন</button>':''}</div></div>`;$('#modalRoot .close').onclick=()=>$('#modalRoot').classList.add('hidden');if(action)$('#earnBtn').onclick=()=>{GT88.addPoints(5,'গেম স্কোর');refresh();$('#modalRoot').classList.add('hidden')}}
-function openGame(name){showModal(name,'এটি একটি দক্ষতা/বিনোদনমূলক গেমের জায়গা। কোনো বাজি, অর্থ জমা বা নগদ পুরস্কার নেই। খেলাটি চালানোর জন্য ৫টি বিনোদন পয়েন্ট যোগ করতে পারেন।',true)}
+function openGame(name){showModal(name,'এটি একটি বিনোদনমূলক গেমের জায়গা। কোনো বাজি, অর্থ জমা বা নগদ পুরস্কার নেই। খেলাটি চালানোর জন্য ৫টি বিনোদন পয়েন্ট যোগ করতে পারেন।',true)}
 $$('.game').forEach(b=>b.onclick=()=>openGame(b.dataset.name));
 $$('[data-page]').forEach(b=>b.onclick=()=>{['homePage','gamesPage','recordsPage','profilePage'].forEach(id=>$('#'+id).classList.add('hidden'));$('#'+b.dataset.page).classList.remove('hidden');$$('[data-page]').forEach(x=>x.classList.toggle('active',x===b));});
 $$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterGames()});
 $('#search').addEventListener('input',filterGames);
-function filterGames(){let q=$('#search').value.trim().toLowerCase(),cat=$('.chip.active').dataset.cat,shown=0;$$('#games .game').forEach(g=>{let ok=(cat==='সব'||g.dataset.cat===cat)&&g.dataset.name.toLowerCase().includes(q);g.classList.toggle('hidden',!ok);if(ok)shown++});$('#noResults').classList.toggle('hidden',shown>0)}
+function filterGames(){let q=$('#search').value.trim().toLowerCase(),cat=$('.chip.active').dataset.cat,shown=0;$$('#games .game').forEach(g=>{let ok=(cat==='গরম'||g.dataset.cat===cat)&&g.dataset.name.toLowerCase().includes(q);g.classList.toggle('hidden',!ok);if(ok)shown++});$('#noResults').classList.toggle('hidden',shown>0)}
 $$('.menuitem').forEach(b=>b.onclick=()=>{let msg={account:'আপনার প্রোফাইলের তথ্য এখানে দেখানো হবে।',deposit:'এই অংশটি বর্তমানে বন্ধ। কোনো অর্থ জমা নেওয়া হয় না।',withdraw:'এই অংশটি বর্তমানে বন্ধ। কোনো অর্থ উত্তোলন বা নগদ লেনদেন নেই।',cards:'এখানে কোনো পেমেন্ট কার্ড সংরক্ষণ করা হয় না।',depositlog:'আর্থিক জমার কোনো রেকর্ড নেই।',withdrawlog:'আর্থিক উত্তোলনের কোনো রেকর্ড নেই।',records:'এখানে শুধু গেমের পয়েন্টের রেকর্ড রাখা হয়।',security:'আপনার অ্যাকাউন্টের নিরাপত্তা তথ্য এখানে থাকবে।',invite:'বন্ধুদের সঙ্গে GT88-এর বিনোদনমূলক গেম শেয়ার করতে পারেন।',support:'সহায়তার জন্য সাইট পরিচালকের সঙ্গে যোগাযোগ করুন।'};showModal(b.textContent.trim(),msg[b.dataset.info]||'তথ্য পাওয়া যায়নি।',false)});
 $('#gamesCopy').innerHTML=$('#games').innerHTML;$$('#gamesCopy .game').forEach(b=>b.onclick=()=>openGame(b.dataset.name));
 refresh();
