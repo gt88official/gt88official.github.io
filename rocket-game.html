@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GT88 Rocket Arcade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;text-align:center;padding:20px}
+h2{color:#45f58a}
+.game{max-width:430px;margin:25px auto;background:#141414;border:1px solid #20d66b;border-radius:18px;padding:18px}
+.sky{height:240px;border-radius:12px;background:linear-gradient(#061b29,#101010);position:relative;overflow:hidden}
+.rocket{position:absolute;left:45%;bottom:20px;font-size:48px;animation:fly 3s infinite alternate ease-in-out}
+@keyframes fly{from{transform:translateY(0) rotate(-15deg)}to{transform:translateY(-140px) rotate(-15deg)}}
+.star{font-size:25px;margin:12px}
+.score{font-size:25px;color:#45f58a;margin:18px}
+button{border:0;border-radius:10px;padding:12px 20px;margin:6px;background:#20d66b;color:#041109;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+<h2>🚀 GT88 Rocket Arcade</h2>
+<div class="game">
+<div class="sky">
+<div class="rocket">🚀</div>
+</div>
+<div class="star">⭐ ✨ ⭐</div>
+<div class="score">স্কোর: <span id="score">0</span></div>
+<button onclick="collect()">⭐ স্টার সংগ্রহ</button>
+<button onclick="reset()">আবার শুরু</button>
+</div>
+<script>
+let score=0;
+function collect(){
+score+=1;
+document.getElementById('score').textContent=score;
+}
+function reset(){
+score=0;
+document.getElementById('score').textContent=score;
+}
+</script>
+</body>
+</html>
