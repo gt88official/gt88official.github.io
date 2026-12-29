@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>GT88</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--gold:#d8ad45;--gold2:#f3d37b;--muted:#aaa;--line:#3c3018}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0bf2;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:26px;letter-spacing:1px;color:var(--gold2)}.topright{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}.points{color:var(--gold2);font-weight:800;font-size:15px}
+main{max-width:1100px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(120deg,#211a0c,#111 65%);border:1px solid var(--line);border-radius:16px;padding:24px 18px;margin:8px 0 18px}
+.hero h1{margin:0 0 6px;color:var(--gold2);font-size:25px}.hero p{margin:0;color:#c9c1ad;font-size:14px}
+.search{width:100%;padding:13px 15px;background:#151515;border:1px solid #51401d;border-radius:11px;color:white;font-size:15px;outline:none;margin:0 0 16px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.sectionhead h2{font-size:17px;margin:0;color:var(--gold2)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{white-space:nowrap;border:1px solid #493a1c;background:#151515;color:#ddd;border-radius:30px;padding:8px 13px;font-size:13px}.chip.active{background:#4b3813;color:#ffe5a0;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.game{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #302719;border-radius:13px;padding:12px 8px;text-align:center;min-height:118px;cursor:pointer;color:#fff}.game:active{transform:scale(.98)}.game .emoji{font-size:31px;display:block;margin-bottom:7px}.game strong{font-size:13px}.game small{display:block;color:#aaa;margin-top:4px;font-size:11px}
+.panel{background:var(--panel);border:1px solid #302719;border-radius:14px;padding:15px;margin:14px 0}.panel h3{margin:0 0 10px;color:var(--gold2);font-size:16px}
+button{font:inherit;cursor:pointer}.goldbtn{border:0;border-radius:10px;background:linear-gradient(90deg,#b88928,#f0d078);color:#171107;padding:10px 15px;font-weight:800}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#101010;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottom button{border:0;background:none;color:#aaa;font-size:12px;padding:5px}.bottom button span{display:block;font-size:20px;margin-bottom:2px}.bottom button.active{color:var(--gold2)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menuitem{background:#191919;border:1px solid #44371e;border-radius:11px;color:#f5e7c2;padding:13px;text-align:left}
+.menuitem span{margin-right:8px;color:var(--gold2)}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.modalback{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px}.modal{width:min(420px,100%);background:#171717;border:1px solid var(--gold);border-radius:16px;padding:19px}.modal h3{color:var(--gold2);margin:0 0 9px}.modal p{color:#ddd;font-size:14px;line-height:1.5}.close{float:right;background:none;border:0;color:#ddd;font-size:22px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:30px}.hero h1{font-size:30px}}
+</style></head>
+<body>
+<header><div class="logo">GT88</div><div class="topright">আমার পয়েন্ট<br><span class="points" id="pointTotal">0</span></div></header>
+<main>
+<section id="homePage">
+<div class="hero"><h1>GT88-এ স্বাগতম</h1><p>খেলুন, শিখুন এবং নিজের স্কোর বাড়ান।</p></div>
+<input class="search" id="search" placeholder="গেম খুঁজুন..." aria-label="গেম খুঁজুন">
+<div class="sectionhead"><h2>গেমের বিভাগ</h2></div>
+<div class="chips" id="chips">
+<button class="chip active" data-cat="সব">সব</button><button class="chip" data-cat="পাজল">পাজল</button><button class="chip" data-cat="মেমোরি">মেমোরি</button><button class="chip" data-cat="দক্ষতা">দক্ষতা</button><button class="chip" data-cat="আর্কেড">আর্কেড</button>
+</div>
+<div class="sectionhead"><h2>জনপ্রিয় গেম</h2></div>
+<div class="grid" id="games">
+<button class="game" data-name="রঙ মিলাও" data-cat="পাজল"><span class="emoji">🎨</span><strong>রঙ মিলাও</strong><small>পাজল</small></button>
+<button class="game" data-name="মেমোরি কার্ড" data-cat="মেমোরি"><span class="emoji">🧠</span><strong>মেমোরি কার্ড</strong><small>মেমোরি</small></button>
+<button class="game" data-name="দ্রুত ট্যাপ" data-cat="দক্ষতা"><span class="emoji">⚡</span><strong>দ্রুত ট্যাপ</strong><small>দক্ষতা</small></button>
+<button class="game" data-name="বল ধরো" data-cat="আর্কেড"><span class="emoji">🏀</span><strong>বল ধরো</strong><small>আর্কেড</small></button>
+<button class="game" data-name="শব্দ খোঁজ" data-cat="পাজল"><span class="emoji">🔎</span><strong>শব্দ খোঁজ</strong><small>পাজল</small></button>
+<button class="game" data-name="প্যাটার্ন" data-cat="মেমোরি"><span class="emoji">🔷</span><strong>প্যাটার্ন</strong><small>মেমোরি</small></button>
+<button class="game" data-name="রিঅ্যাকশন" data-cat="দক্ষতা"><span class="emoji">🚦</span><strong>রিঅ্যাকশন</strong><small>দক্ষতা</small></button>
+<button class="game" data-name="মেজ রান" data-cat="আর্কেড"><span class="emoji">🌀</span><strong>মেজ রান</strong><small>আর্কেড</small></button>
+<button class="game" data-name="নাম্বার ব্লক" data-cat="পাজল"><span class="emoji">🔢</span><strong>নাম্বার ব্লক</strong><small>পাজল</small></button>
+</div><p class="muted hidden" id="noResults">কোনো গেম পাওয়া যায়নি।</p>
+</section>
+<section id="gamesPage" class="hidden"><div class="sectionhead"><h2>সব গেম</h2></div><p class="muted">পাজল, মেমোরি ও দক্ষতাভিত্তিক গেম বেছে নিন।</p><div class="grid" id="gamesCopy"></div></section>
+<section id="recordsPage" class="hidden"><div class="panel"><h3>স্কোরের রেকর্ড</h3><p class="muted">আপনার অর্জিত পয়েন্ট এখানে দেখা যাবে।</p><div id="recordList" class="muted">এখনো কোনো রেকর্ড নেই।</div></div></section>
+<section id="profilePage" class="hidden">
+<div class="panel"><h3>আমার প্রোফাইল</h3><p>আমার পয়েন্ট: <b class="points" id="profilePoints">0</b></p><p class="muted">এখানে কোনো আসল অর্থ বা আর্থিক লেনদেন নেই।</p></div>
+<div class="menu-grid">
+<button class="menuitem" data-info="account"><span>👤</span>আমার অ্যাকাউন্ট</button>
+<button class="menuitem" data-info="deposit"><span>＋</span>জমা দিন</button>
+<button class="menuitem" data-info="withdraw"><span>↗</span>উত্তোলন</button>
+<button class="menuitem" data-info="cards"><span>💳</span>আমার কার্ড</button>
+<button class="menuitem" data-info="depositlog"><span>📥</span>জমার রেকর্ড</button>
+<button class="menuitem" data-info="withdrawlog"><span>📤</span>উত্তোলনের রেকর্ড</button>
+<button class="menuitem" data-info="records"><span>📋</span>লেনদেন রেকর্ড</button>
+<button class="menuitem" data-info="security"><span>🔒</span>নিরাপত্তা কেন্দ্র</button>
+<button class="menuitem" data-info="invite"><span>👥</span>বন্ধুদের আমন্ত্রণ</button>
+<button class="menuitem" data-info="support"><span>🎧</span>কাস্টমার সার্ভিস</button>
+</div></section>
+</main>
+<nav class="bottom"><button class="active" data-page="homePage"><span>⌂</span>হোম</button><button data-page="gamesPage"><span>🎮</span>গেম</button><button data-page="recordsPage"><span>▤</span>রেকর্ড</button><button data-page="profilePage"><span>♙</span>প্রোফাইল</button></nav>
+<div id="modalRoot" class="hidden"></div>
+<script src="common.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function refresh(){let p=GT88.getPoints();$('#pointTotal').textContent=p;$('#profilePoints').textContent=p;let h=GT88.getHistory();$('#recordList').innerHTML=h.length?h.slice(0,12).map(x=>`<p>${x.label} — +${x.points} পয়েন্ট</p>`).join(''):'এখনো কোনো রেকর্ড নেই।'}
+function showModal(title,body,action){$('#modalRoot').classList.remove('hidden');$('#modalRoot').innerHTML=`<div class="modalback"><div class="modal"><button class="close" aria-label="বন্ধ করুন">×</button><h3>${title}</h3><p>${body}</p>${action?'<button class="goldbtn" id="earnBtn">পয়েন্ট নিন</button>':''}</div></div>`;$('#modalRoot .close').onclick=()=>$('#modalRoot').classList.add('hidden');if(action)$('#earnBtn').onclick=()=>{GT88.addPoints(5,'গেম স্কোর');refresh();$('#modalRoot').classList.add('hidden')}}
+function openGame(name){showModal(name,'এটি একটি দক্ষতা/বিনোদনমূলক গেমের জায়গা। কোনো বাজি, অর্থ জমা বা নগদ পুরস্কার নেই। খেলাটি চালানোর জন্য ৫টি বিনোদন পয়েন্ট যোগ করতে পারেন।',true)}
+$$('.game').forEach(b=>b.onclick=()=>openGame(b.dataset.name));
+$$('[data-page]').forEach(b=>b.onclick=()=>{['homePage','gamesPage','recordsPage','profilePage'].forEach(id=>$('#'+id).classList.add('hidden'));$('#'+b.dataset.page).classList.remove('hidden');$$('[data-page]').forEach(x=>x.classList.toggle('active',x===b));});
+$$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterGames()});
+$('#search').addEventListener('input',filterGames);
+function filterGames(){let q=$('#search').value.trim().toLowerCase(),cat=$('.chip.active').dataset.cat,shown=0;$$('#games .game').forEach(g=>{let ok=(cat==='সব'||g.dataset.cat===cat)&&g.dataset.name.toLowerCase().includes(q);g.classList.toggle('hidden',!ok);if(ok)shown++});$('#noResults').classList.toggle('hidden',shown>0)}
+$$('.menuitem').forEach(b=>b.onclick=()=>{let msg={account:'আপনার প্রোফাইলের তথ্য এখানে দেখানো হবে।',deposit:'এই অংশটি বর্তমানে বন্ধ। কোনো অর্থ জমা নেওয়া হয় না।',withdraw:'এই অংশটি বর্তমানে বন্ধ। কোনো অর্থ উত্তোলন বা নগদ লেনদেন নেই।',cards:'এখানে কোনো পেমেন্ট কার্ড সংরক্ষণ করা হয় না।',depositlog:'আর্থিক জমার কোনো রেকর্ড নেই।',withdrawlog:'আর্থিক উত্তোলনের কোনো রেকর্ড নেই।',records:'এখানে শুধু গেমের পয়েন্টের রেকর্ড রাখা হয়।',security:'আপনার অ্যাকাউন্টের নিরাপত্তা তথ্য এখানে থাকবে।',invite:'বন্ধুদের সঙ্গে GT88-এর বিনোদনমূলক গেম শেয়ার করতে পারেন।',support:'সহায়তার জন্য সাইট পরিচালকের সঙ্গে যোগাযোগ করুন।'};showModal(b.textContent.trim(),msg[b.dataset.info]||'তথ্য পাওয়া যায়নি।',false)});
+$('#gamesCopy').innerHTML=$('#games').innerHTML;$$('#gamesCopy .game').forEach(b=>b.onclick=()=>openGame(b.dataset.name));
+refresh();
+</script></body></html>
